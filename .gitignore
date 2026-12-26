@@ -1,0 +1,10 @@
+/target/
+*.pem
+*.key
+.env
+
+# recordings, reports and keys never belong here
+*.csv
+*.jsonl
+/sessions/
+/reports/

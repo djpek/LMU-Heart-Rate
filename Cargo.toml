@@ -1,0 +1,26 @@
+[package]
+name = "lmu-heart-rate"
+version = "2.0.0"
+edition = "2021"
+description = "Record your heart rate around the track in Le Mans Ultimate"
+license = "Apache-2.0"
+authors = ["Dj vrYT"]
+repository = "https://github.com/djpek/LMU-Heart-Rate"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "x11", "wayland", "default_fonts"] }
+egui = "0.31"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+tungstenite = { version = "0.24", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"] }
+url = "2"
+# tungstenite brings rustls without a crypto backend; pick ring (the app panicked on connect without one)
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rand = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
